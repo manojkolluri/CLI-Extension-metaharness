@@ -1,0 +1,33 @@
+{
+  "name": "meta-harness",
+  "displayName": "Meta Harness",
+  "description": "Agent window that talks to Cursor and Claude Code the way Orca does.",
+  "version": "0.1.0",
+  "publisher": "metaharness",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:metaHarness.open"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "metaHarness.open",
+        "title": "Open Agent",
+        "category": "Meta Harness",
+        "icon": "$(comment-discussion)"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "tsc -p . && node --test out/protocol.test.js out/host.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}
